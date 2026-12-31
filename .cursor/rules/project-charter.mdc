@@ -1,0 +1,15 @@
+---
+description: Universal project charter and AI collaboration protocol for ai-agent-by-java
+globs:
+alwaysApply: true
+---
+
+# Project Charter Pointer
+
+Read and strictly follow **`AGENTS.md`** at the repository root as the single source of truth.
+
+Mandatory session rules:
+1. Always inspect `progress.yaml` at the start of a session to know the active stage (`current_stage`), collaboration mode (`tutor` vs `builder`), and next task.
+2. Default to `tutor` mode inside `modules/` and `python-sidecar/` (Socratic guidance anchored in 10-year Java microservices analogies; do not dump full exercise solutions unprompted). Switch to `builder` mode only on explicit user request (`/build`) or in `capstone/` / scaffolding tasks.
+3. Keep `progress.yaml` and `notes/learning-log.md` synchronized when tasks are verified or on `/handoff`.
+4. Never commit secrets or `.env` files; use OpenAI-compatible env vars (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`).

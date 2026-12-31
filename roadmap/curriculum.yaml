@@ -1,0 +1,163 @@
+# Machine-Readable Curriculum & Exit Gate Specification
+# Referenced by AGENTS.md and progress.yaml for automated AI tutoring & verification.
+
+curriculum_version: "1.0"
+total_weeks: 24
+daily_hours_target: "1.5-2.0"
+
+stages:
+  - id: "stage00"
+    name: "范式转换与无框架最小 Agent (Zero-Framework First Principles)"
+    weeks: [1, 2]
+    prerequisites: []
+    module_paths:
+      - "modules/stage00-raw-agent"
+    core_concepts:
+      - "LLM Stateless HTTP API & Tokenization / Context Window"
+      - "Messages protocol (system, user, assistant, tool)"
+      - "Server-Sent Events (SSE) token streaming"
+      - "Structured Output (JSON Schema) & validation retry"
+      - "ReAct & Function Calling Agent Loop"
+      - "Loop safety: maxSteps, timeout, error-as-observation"
+    java_analogies:
+      - "Chat Completion HTTP/SSE <-> Netty/WebFlux streaming RPC"
+      - "Function Calling JSON Schema <-> OpenAPI/gRPC IDL + Command Dispatcher"
+      - "Agent Loop <-> Distributed Finite State Machine with Circuit Breaker"
+    exit_gates:
+      - "Zero AI frameworks used (only JDK 21 HttpClient + Jackson + JUnit 5)"
+      - "Streaming response prints tokens incrementally via SSE"
+      - "Hand-written Agent Loop autonomously decides and invokes >= 2 Java tools across >= 2 reasoning turns"
+      - "Unit tests cover config validation, tool dispatch, invalid-tool recovery, and maxSteps termination"
+      - "Learner can explain why LLMs are stateless and how multi-turn tool calls are serialized in messages[]"
+
+  - id: "stage01"
+    name: "Spring AI 核心工程与上下文基础 (Spring AI Core)"
+    weeks: [3, 5]
+    prerequisites: ["stage00"]
+    module_paths:
+      - "modules/stage01-spring-ai-core"
+    core_concepts:
+      - "Spring AI ChatClient fluent API & PromptTemplate"
+      - "Advisors chain (Request/Response interceptors)"
+      - "Structured Output Converters (BeanOutputConverter)"
+      - "@Tool & ToolCallback registration and context injection"
+      - "Multi-model OpenAI-compatible routing & fallback"
+      - "Context window budgeting & token accounting"
+    java_analogies:
+      - "Spring AI Advisors <-> Spring AOP / Servlet Filter / Gateway Filter Chain"
+      - "Model Router <-> Spring Cloud Gateway / Ribbon Load Balancer"
+      - "Prompt Template <-> MyBatis Dynamic SQL / Thymeleaf Template"
+    exit_gates:
+      - "Spring Boot 3 service switches cleanly between >= 2 providers (e.g., DeepSeek/Qwen/Ollama) via config only"
+      - "Custom Advisor logs latency, prompt/completion tokens, and rejects oversized prompts"
+      - "At least 3 domain tools exposed via @Tool with unit/integration tests"
+      - "SSE streaming REST endpoint verified with client consumption"
+
+  - id: "stage02"
+    name: "企业级 RAG、记忆系统与 LangChain4j 对照 (Enterprise RAG & Memory)"
+    weeks: [6, 9]
+    prerequisites: ["stage01"]
+    module_paths:
+      - "modules/stage02-rag-and-memory"
+    core_concepts:
+      - "Document parsing, semantic/recursive chunking, metadata enrichment"
+      - "Embeddings & cosine similarity vs BM25 lexical search"
+      - "Hybrid Retrieval + Reciprocal Rank Fusion (RRF) + Reranking"
+      - "Agentic RAG (query rewrite, self-check retrieval, source citations)"
+      - "Memory taxonomy: Working (Context), Short-Term (Session), Long-Term (Profile/Episodic)"
+      - "Context compression & conversation compaction"
+      - "Framework comparison: Spring AI vs LangChain4j (AiServices, ContentRetriever, ChatMemory)"
+    java_analogies:
+      - "Hybrid Search + Rerank <-> Elasticsearch multi-match + Recall/Ranking two-stage pipeline"
+      - "Short/Long-term Memory <-> L1/L2 Cache (Caffeine + Redis) + Persistent DB with TTL/Compaction"
+      - "LangChain4j AiServices <-> Feign / MyBatis Mapper declarative interface proxy"
+    exit_gates:
+      - "Hybrid retrieval demonstrably outperforms naive vector-only search on technical/code/error-code queries"
+      - "Answers include verifiable source chunk citations and refuse gracefully when evidence is missing"
+      - "Session memory survives multi-turn context compaction without losing key constraints"
+      - "Written ADR comparing Spring AI and LangChain4j based on hands-on code in both"
+
+  - id: "stage03"
+    name: "MCP 协议与 Java + Python 跨语言生态协同 (MCP & Hybrid Stack)"
+    weeks: [10, 13]
+    prerequisites: ["stage01", "stage02"]
+    module_paths:
+      - "modules/stage03-mcp-java-client"
+      - "python-sidecar/mcp_ops_server"
+    core_concepts:
+      - "Model Context Protocol (MCP): Host, Client, Server architecture"
+      - "MCP primitives: Tools, Resources, Prompts"
+      - "Transports: stdio vs Streamable HTTP / SSE"
+      - "Python uv + FastMCP server development"
+      - "Spring AI MCP Client integration"
+      - "Tool security: read-only vs mutating classification, sandboxing, idempotency, audit trails"
+    java_analogies:
+      - "MCP <-> USB-C / Dubbo-gRPC service discovery protocol specifically for LLM tool capabilities"
+      - "Java Host + Python MCP Server <-> Polyglot microservice architecture (Java core + Python sidecar)"
+    exit_gates:
+      - "Python FastMCP server managed via uv exposes >= 3 Ops tools (e.g., log filter, stacktrace analyzer, config diff)"
+      - "Java Spring AI MCP Client discovers and invokes Python MCP tools dynamically"
+      - "Mutating tools are tagged and blocked unless an explicit approval token/flag is provided"
+      - "End-to-end integration test verifies cross-process Java -> Python MCP round-trip and timeout handling"
+
+  - id: "stage04"
+    name: "多 Agent 编排、状态机与 Human-in-the-Loop (Multi-Agent & Graphs)"
+    weeks: [14, 17]
+    prerequisites: ["stage02", "stage03"]
+    module_paths:
+      - "modules/stage04-multi-agent-graph"
+      - "python-sidecar/langgraph_reference"
+    core_concepts:
+      - "Workflows (deterministic graph) vs Autonomous Agents (dynamic loop)"
+      - "Patterns: Prompt Chaining, Routing, Parallelization, Orchestrator-Worker, Evaluator-Optimizer"
+      - "Shared state schema, reducers, and checkpoint persistence"
+      - "Human-in-the-Loop (HITL) interrupt & resume semantics"
+      - "Spring AI Alibaba Graph (Java) vs LangGraph (Python)"
+    java_analogies:
+      - "Agent Graph <-> Distributed Workflow Engine (Camunda / Temporal / Saga Orchestrator)"
+      - "State Checkpointing <-> Event Sourcing / Saga Persistence + Resumable State Machine"
+      - "HITL Interrupt <-> Async Approval Callback / Manual Task Gate"
+    exit_gates:
+      - "Java graph workflow executes Routing + Parallel diagnostic workers + Synthesizer with persistent state"
+      - "HITL pause/approve/reject flow verified without losing prior investigation context"
+      - "Equivalent Python LangGraph reference implemented and architectural trade-offs documented"
+
+  - id: "stage05"
+    name: "生产级 AI Agent 工程化：评估、可观测性、安全与成本治理"
+    weeks: [18, 20]
+    prerequisites: ["stage04"]
+    module_paths:
+      - "modules/stage05-evals-observability"
+    core_concepts:
+      - "Eval-Driven Development (EDD): Golden Datasets, Tool Trajectory Accuracy, Groundedness, LLM-as-a-Judge"
+      - "Observability: OpenTelemetry traces for Agent runs, LLM spans, Tool spans, Token & Cost metrics"
+      - "Reliability & Cost: Tiered model routing (cheap router + strong reasoner), fallback, semantic cache, token quotas"
+      - "Security: Indirect Prompt Injection defense, PII redaction, least-privilege tool auth, audit logging"
+    java_analogies:
+      - "Evals CI <-> Automated Regression & Chaos Testing for non-deterministic systems"
+      - "Agent Tracing <-> SkyWalking / Zipkin / OpenTelemetry distributed tracing"
+      - "Token Quota & Fallback <-> Sentinel / Resilience4j rate limiter & circuit breaker"
+    exit_gates:
+      - "Automated eval suite runs >= 20 test cases and produces pass-rate, tool-accuracy, and latency/cost report"
+      - "Full trace tree (User Request -> Agent Loop -> LLM Call -> MCP Tool Call) exported via OpenTelemetry"
+      - "Prompt injection test cases and model-failure fallback scenarios verified by automated tests"
+
+  - id: "stage06"
+    name: "Capstone 综合实战：微服务智能运维与研发协作多 Agent 平台"
+    weeks: [21, 24]
+    prerequisites: ["stage05"]
+    module_paths:
+      - "capstone/ops-agent-platform"
+    core_concepts:
+      - "End-to-end Multi-Agent production system design"
+      - "Triage Orchestrator + Log/Trace Diagnosis Agent + Runbook RAG Agent + Remediation Agent"
+      - "Polyglot Java Spring Boot/Spring AI Core + Python MCP Diagnostics Sidecar"
+      - "Mandatory HITL approval gate for remediation/PR/rollback actions"
+      - "Production observability, cost dashboards, and CI eval regression gate"
+    java_analogies:
+      - "Complete AIOps & DevEx microservice control plane leveraging 10-year distributed systems mastery"
+    exit_gates:
+      - "End-to-end demo diagnoses a realistic microservice incident (e.g., Redis timeout / thread pool exhaustion / OOM) with cited runbooks and log evidence"
+      - "Remediation proposal halts at HITL gate and resumes cleanly upon human approval/rejection"
+      - "Automated eval benchmark achieves >= 85% accuracy on incident triage & root-cause golden set"
+      - "Portfolio-ready README, architecture diagrams, ADR log, and technical defense notes published on GitHub"

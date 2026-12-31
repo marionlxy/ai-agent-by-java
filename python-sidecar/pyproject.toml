@@ -1,0 +1,23 @@
+[project]
+name = "ai-agent-python-sidecar"
+version = "0.1.0"
+description = "Python 3.11 + uv sidecar for MCP Ops Server (Stage 03) and LangGraph reference orchestration (Stage 04)."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.6.0",
+]
+langgraph = [
+    "langgraph>=0.3.0",
+    "langchain-openai>=0.3.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

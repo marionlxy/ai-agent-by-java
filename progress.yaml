@@ -1,0 +1,156 @@
+# Machine-Readable Learning Progress & AI Session State
+# Maintained automatically by any AI agent per AGENTS.md Section 4.
+# Humans may also inspect or edit directly in IntelliJ IDEA / VS Code / GitHub.
+
+schema_version: "1.0"
+
+meta:
+  repository: "https://github.com/marionlxy/ai-agent-by-java"
+  created_at: "2026-12-31"
+  last_updated: "2026-12-31"
+  last_updated_by: "Antigravity (Initial Bootstrap)"
+
+learner:
+  experience: "10 years Java (Microservices & Distributed Systems: Spring Boot, Spring Cloud, RPC, MQ, Redis)"
+  target_role: "Java-led Hybrid AI Agent Engineer (Spring AI + LangChain4j + Python/MCP/LangGraph)"
+  cadence: "1.5-2h/day, 24 weeks (6 months)"
+  llm_strategy: "OpenAI-compatible protocol (DeepSeek / Qwen default, OpenAI/Claude/Gemini/Ollama compatible)"
+  local_env:
+    os: "Windows"
+    java: "21.0.9"
+    maven: "3.9.9"
+    python: "3.11.15"
+    uv: "0.12.6"
+    node: "24.24.0"
+    docker: "not_installed"
+
+state:
+  current_stage: "stage00"
+  active_mode: "tutor" # tutor | builder
+  overall_completion_percent: 0
+
+session_handoff:
+  last_summary: "Initialized ai-agent-by-java monorepo with universal AI charter (AGENTS.md), 24-week roadmap, machine-readable curriculum, Maven Java 21 parent project with Stage 00 starter module, Python uv sidecar skeleton, and Capstone architecture blueprint."
+  next_recommended_action: "Copy .env.example to .env, configure a DeepSeek/Qwen/OpenAI/Ollama API key, run Stage00Bootstrap to verify environment, then implement Exercise 00-1: raw Java 21 HttpClient chat completion & SSE streaming."
+  blockers: []
+
+stages:
+  stage00:
+    title: "Paradigm Shift & Zero-Framework Raw Agent"
+    weeks: "1-2"
+    status: "in_progress" # not_started | in_progress | completed | blocked
+    tasks:
+      - id: "s00-t1"
+        name: "Configure .env (OpenAI-compatible provider) and verify Stage00Bootstrap runs cleanly"
+        status: "not_started"
+      - id: "s00-t2"
+        name: "Implement raw Java 21 HttpClient chat completion + SSE streaming parser (no AI framework)"
+        status: "not_started"
+      - id: "s00-t3"
+        name: "Implement Structured Output (JSON Schema) extraction and retry-on-invalid-JSON guard"
+        status: "not_started"
+      - id: "s00-t4"
+        name: "Hand-build ReAct + Function Calling Agent Loop with maxSteps cap and 2+ real Java tools"
+        status: "not_started"
+      - id: "s00-t5"
+        name: "Pass Stage 00 architecture review and update learning-log.md"
+        status: "not_started"
+
+  stage01:
+    title: "Spring AI Core Engineering & Context Foundations"
+    weeks: "3-5"
+    status: "not_started"
+    tasks:
+      - id: "s01-t1"
+        name: "Build Spring Boot 3 + Spring AI ChatClient service with multi-provider routing"
+        status: "not_started"
+      - id: "s01-t2"
+        name: "Implement custom Advisors (logging, token budgeting, guardrail filter chain)"
+        status: "not_started"
+      - id: "s01-t3"
+        name: "Expose deterministic Java business methods as @Tool callbacks with structured error handling"
+        status: "not_started"
+      - id: "s01-t4"
+        name: "Implement SSE streaming API endpoint + token usage accounting"
+        status: "not_started"
+
+  stage02:
+    title: "Enterprise RAG, Memory Systems & LangChain4j Comparison"
+    weeks: "6-9"
+    status: "not_started"
+    tasks:
+      - id: "s02-t1"
+        name: "Build document ingestion pipeline (chunking, metadata tagging, embeddings)"
+        status: "not_started"
+      - id: "s02-t2"
+        name: "Implement Hybrid Retrieval (BM25 + Vector + Rerank) with citation traceability"
+        status: "not_started"
+      - id: "s02-t3"
+        name: "Design Short-term + Long-term Memory with sliding window & compaction"
+        status: "not_started"
+      - id: "s02-t4"
+        name: "Implement parallel LangChain4j AiServices RAG/Memory slice and write ADR comparison"
+        status: "not_started"
+
+  stage03:
+    title: "MCP Protocol & Java-Python Hybrid Tool Ecosystem"
+    weeks: "10-13"
+    status: "not_started"
+    tasks:
+      - id: "s03-t1"
+        name: "Build Python FastMCP Server (uv) exposing read-only Ops tools (log parser, stacktrace analyzer)"
+        status: "not_started"
+      - id: "s03-t2"
+        name: "Connect Java Spring AI MCP Client to Python MCP Server (stdio & HTTP/SSE)"
+        status: "not_started"
+      - id: "s03-t3"
+        name: "Implement tool permission scopes, read/write classification, idempotency keys & timeouts"
+        status: "not_started"
+
+  stage04:
+    title: "Multi-Agent Orchestration, State Machines & HITL"
+    weeks: "14-17"
+    status: "not_started"
+    tasks:
+      - id: "s04-t1"
+        name: "Implement core agentic patterns: Routing, Orchestrator-Worker, Evaluator-Optimizer"
+        status: "not_started"
+      - id: "s04-t2"
+        name: "Build stateful workflow with Spring AI Alibaba Graph including Human-in-the-Loop approval"
+        status: "not_started"
+      - id: "s04-t3"
+        name: "Build equivalent Python LangGraph prototype with checkpointing & interrupt/resume"
+        status: "not_started"
+
+  stage05:
+    title: "Production Agent Engineering: Evals, Observability, Safety & Cost"
+    weeks: "18-20"
+    status: "not_started"
+    tasks:
+      - id: "s05-t1"
+        name: "Create Golden Eval dataset (20+ cases) + automated tool-trajectory & LLM-as-a-Judge harness"
+        status: "not_started"
+      - id: "s05-t2"
+        name: "Instrument Agent spans, token cost, and tool latency via OpenTelemetry / Micrometer"
+        status: "not_started"
+      - id: "s05-t3"
+        name: "Implement production guardrails: model fallback, rate limits, semantic cache, prompt-injection defense"
+        status: "not_started"
+
+  stage06:
+    title: "Capstone: Microservice Ops & Dev Multi-Agent Platform"
+    weeks: "21-24"
+    status: "not_started"
+    tasks:
+      - id: "s06-t1"
+        name: "Scaffold ops-agent-platform architecture (Triage + Log/Trace + Runbook RAG + Remediation Agents)"
+        status: "not_started"
+      - id: "s06-t2"
+        name: "Integrate Python MCP Ops tools and mandatory HITL approval workflow"
+        status: "not_started"
+      - id: "s06-t3"
+        name: "Attach OTel observability, cost governance, and automated regression eval suite"
+        status: "not_started"
+      - id: "s06-t4"
+        name: "Polish README, architecture diagrams, demo walkthrough, and interview defense notes"
+        status: "not_started"
